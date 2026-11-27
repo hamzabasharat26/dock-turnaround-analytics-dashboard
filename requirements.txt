@@ -1,0 +1,7 @@
+Flask
+Flask-SQLAlchemy
+fpdf2
+flask-socketio
+eventlet
+opencv-python
+numpy==1.26.4
