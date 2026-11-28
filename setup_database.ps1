@@ -1,4 +1,4 @@
-# Database Setup and Migration Script
+﻿# Database Setup and Migration Script
 # Run this script to set up the database for the first time
 
 Write-Host "=====================================================" -ForegroundColor Cyan
