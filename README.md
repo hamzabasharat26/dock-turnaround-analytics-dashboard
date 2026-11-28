@@ -1,55 +1,38 @@
-Truck Turnaround System (Real-Time YOLO Analysis)
+# Dock Turnaround Analytics Dashboard
 
-This is a major update. The application no longer reads from events.json. It now runs a real-time OpenCV/YOLO script in the background and streams the live video and events to the dashboard.
+Flask dashboard prototype that tracks truck turnaround at a loading dock: live video with an event timeline, role-specific views, a SQLite event store and CSV and PDF export.
 
-CRITICAL: Local Setup Instructions
+## Important: how events are produced
 
-1. Install New Python Libraries
+This version **does not run an object detector**. It plays a recorded dock video and emits events from a predefined, frame-indexed timeline, which are overlaid on the video, stored in the database and pushed to the browser. It demonstrates the product workflow and data model. Replacing the timeline with real detections is the next step.
 
-You MUST install new libraries for this to work.
+## Features
 
-# This will install Flask, SocketIO, OpenCV, and YOLOv8
+- MJPEG video feed with event overlay
+- Real-time updates over Socket.IO
+- Operations, supervisor, executive and admin views
+- SQLite models for configuration, users, trucks and events (SQLAlchemy)
+- CSV and PDF report export
+- Migration script from earlier JSON files
+
+## Setup
+
+```bash
 pip install -r requirements.txt
-
-
-This is the same as running:
-pip install flask flask-socketio eventlet opencv-python-headless ultralytics fpdf2
-
-2. Add Required Files
-
-You must place these files in the main project folder (the same folder as app.py):
-
-dock.mp4 (Your input video file)
-
-yolov8n.pt (The standard YOLO model file)
-
-best.pt (Your custom-trained YOLO model file)
-
-3. Run the Application
-
-Run the app using the app.py script.
-
 python app.py
+```
 
+Open `http://127.0.0.1:5000`. Place your own video at `static/dockk.mp4` (not included). The timeline's frame numbers match the original recording.
 
-You will see Starting Flask-SocketIO server.... Open http://127.0.0.1:5000 in your browser.
+## Files
 
-How to Use
+| File | Purpose |
+|---|---|
+| `app.py` | Routes, video streaming, event timeline, exports |
+| `database.py` | Models and data access |
+| `migrate_to_db.py`, `verify_database.py` | JSON to SQLite migration and checks |
+| `database_examples.py` | Usage examples |
 
-Log in (admin / 123).
+## Security note
 
-Go to the Operations dashboard.
-
-Click the new "Start Analysis" button.
-
-The "Live Video Feed" will appear and start streaming the processed video from your dock.mp4 file.
-
-The "Live Event Feed" and "Live Turnaround Timeline" widgets will update in real-time, step-by-step, as your script detects events.
-
-Click "Stop Analysis" to stop the stream.
-
-Deployment Warning
-
-PythonAnywhere: Free accounts cannot run this. This new version requires threading and SocketIO streaming, which are too advanced for the free tier.
-
-Azure: This can be deployed to Azure, but it requires a more complex setup (e.t., Azure Web App for Containers) to handle the background worker and SocketIO.
+Login credentials and the session secret in this repository are **demo values** hardcoded for local use. Replace them with proper authentication and environment-based secrets before any deployment.
